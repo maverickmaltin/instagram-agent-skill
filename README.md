@@ -422,6 +422,16 @@ Everything above is Jake's work. Changes in this copy, Dec 2026:
   twice, spelled-out numbers ("five times") count as specifics like digits do,
   and deleting a phrase no longer leaves stray punctuation behind ("But,
   that's").
+- **Fixes from the reel and plan runs:** the humanizer no longer drops the
+  comma at the end of a line or capitalises a beat that carries on a sentence
+  (it said "0 removed" while changing 9 lines of a script), and it now says
+  how many lines it changed. Scripts written one beat per line score as
+  spoken sentences. Names like ChatGPT, GitHub and LinkedIn count as specifics
+  in every score (hashtags don't), and a name can be a hook's payload. The
+  Reveal (#24) is no longer marked down for opening "This is the new". A
+  reel's payoff lands before the halfway mark, as `hooks.json` says, and the
+  weekly plan uses your own posting-time numbers when you have them and builds
+  around posts that already have a date.
 
 ## Credit
 

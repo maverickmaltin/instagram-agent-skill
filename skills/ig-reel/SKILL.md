@@ -53,7 +53,9 @@ A Reel is decided in the first two seconds and kept by the next five.
                           separately. Motion in the first frame, not a static face.
 0:02 - 0:07   THE STAKE   why this matters to the person watching. One line.
 0:07 - ...    THE BODY    one idea per beat, and the frame changes every beat.
-LAST 3s       THE PAYOFF  deliver what the hook promised, then the single ask.
+BY HALFWAY    THE PAYOFF  deliver what the hook promised before the halfway mark,
+                          or the retention the hook bought gets handed back.
+LAST 3s       THE ASK     one ask, and only one.
 LAST LINE     THE LOOP    echo one word from the hook so the replay lands clean.
 ```
 
@@ -80,9 +82,10 @@ a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
 concrete in them, no loop. Re-run until it is clean.
 
 **5. Humanize it.** Run the script through `/ig-human` before showing it. A
-written-sounding line is obvious the moment someone says it out loud. Score it
-as it will be spoken: join the beat lines into sentences first, because one
-beat per line reads to `detect.py` as a run of short, even sentences.
+written-sounding line is obvious the moment someone says it out loud.
+`detect.py` scores it as it will be spoken: a beat that ends on a comma, or that
+the next beat carries on in lower case, counts as part of one sentence. If
+every beat starts with a capital, join the lines into sentences before scoring.
 
 **6. Print the block.** The script in a fenced block, the on-screen text as a
 separate list with timings, and then:

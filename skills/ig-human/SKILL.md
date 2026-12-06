@@ -129,6 +129,8 @@ When the score misleads:
 - **Words named on purpose.** If the draft quotes an AI word to make a point
   (a post about AI words), `humanize.py` still swaps it. Put it back, and say
   the slop score counts it.
-- **A reel script written one beat per line.** Every line reads as a short,
-  even sentence. Join the lines into the sentences as spoken before
-  `detect.py`.
+- **A reel script written one beat per line.** `humanize.py` leaves line
+  breaks and line-end commas alone, and `detect.py` reads a line that ends on
+  a comma, or that the next line carries on in lower case, as one sentence. A
+  script that starts every beat with a capital still reads as short, even
+  sentences: join those lines into sentences before `detect.py`.
