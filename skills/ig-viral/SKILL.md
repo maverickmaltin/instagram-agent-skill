@@ -28,9 +28,8 @@ One tool lives in this folder and it runs:
 python3 "${CLAUDE_SKILL_DIR}/swipe.py" captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
-The scripts sit next to this file. If `${CLAUDE_SKILL_DIR}` is not filled in,
-use the folder this SKILL.md was loaded from (normally
-`~/.claude/skills/ig-viral/`). `swipe.py` also reads `../ig-reel/hooks.json`,
+The scripts sit in this skill's folder, normally
+`~/.claude/skills/ig-viral/`. `swipe.py` also reads `../ig-reel/hooks.json`,
 so keep the skill folders side by side.
 
 ## What it needs: a browser Claude can read
@@ -39,10 +38,12 @@ Instagram has no API for this, so the skill reads reels the way a person
 does, in a browser where the user is already logged in to Instagram.
 
 - **Claude desktop app:** connect Claude in Chrome. Install the free Claude
-  extension in Chrome, sign in with the same Claude account, and turn on the
-  Claude in Chrome connector (in the app: **Customize > Connectors**, or
-  **Plugins > Connectors** where the sidebar says Plugins). The app's built-in
-  browser also works if the user logs in to Instagram there.
+  in Chrome extension, sign in with the same Claude account, and switch on
+  Claude in Chrome in the app under **Plugins > Connectors** (**Customize >
+  Connectors** on some accounts). If the session opens the app's built-in
+  browser instead, it is not logged in to Instagram: ask the user to say "use
+  my Chrome" or set Preferred browser to Chrome in Settings, or to log in to
+  Instagram in the built-in browser themselves.
 - **Claude Code in a terminal:** start it with `claude --chrome`, or run
   `/chrome` in a session.
 

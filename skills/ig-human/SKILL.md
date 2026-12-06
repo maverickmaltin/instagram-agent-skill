@@ -1,13 +1,13 @@
 ---
 name: ig-human
 description: >-
-  The humanizer. Strips the AI fingerprint out of any draft - em dashes, words
-  that sound like AI, and the invisible characters AI text carries (the
-  "watermark" people talk about) - then scores it on five AI-detection checks
-  before it goes out. Use whenever text needs to sound human, when the
-  user says humanize, "does this sound like AI", "remove the em dashes",
-  "de-slop this", "this sounds like ChatGPT", or before any caption, script,
-  comment, reply or DM is shown to the user.
+  The humanizer. Strips the AI fingerprint out of an Instagram draft - em
+  dashes, words that sound like AI, and the invisible characters AI text
+  carries (the "watermark" people talk about) - then scores it on five
+  AI-detection checks before it goes out. Use for captions, reel scripts,
+  carousels, comments, replies and DMs from this pack, or when the user asks
+  to humanize, de-slop or "make this not sound like AI" for something they
+  are posting on Instagram.
 ---
 
 # ig-human: the humanizer
@@ -21,9 +21,8 @@ python3 "${CLAUDE_SKILL_DIR}/detect.py" draft.txt                    # score it,
 python3 "${CLAUDE_SKILL_DIR}/detect.py" before.txt after.txt         # prove the delta
 ```
 
-The scripts sit next to this file. If `${CLAUDE_SKILL_DIR}` is not filled in,
-use the folder this SKILL.md was loaded from (normally
-`~/.claude/skills/ig-human/`). Input and output files stay in the user's
+The scripts sit in this skill's folder, normally
+`~/.claude/skills/ig-human/`. Input and output files stay in the user's
 working folder.
 
 Both read `slop.json`: 154 stock words and phrases with plain-English
@@ -115,3 +114,18 @@ do not tell a user their text is undetectable.
    again. Two rounds is normal. Five means the draft was written by formula,
    and the fix is a different draft, not more passes.
 5. Show the user the cleaned text and the score. Never the score alone.
+
+`detect.py` exits with code 1 when the verdict is REVIEW or FLAGGED. That is
+the score, not a crash: read the panel and carry on.
+
+When the score misleads:
+
+- **Very short text** (a bio, a one-line comment): every check sits at a
+  neutral 50, so the verdict means "too short to judge". Go by the artefacts
+  and flags instead.
+- **Words named on purpose.** If the draft quotes an AI word to make a point
+  (a post about AI words), `humanize.py` still swaps it. Put it back, and say
+  the slop score counts it.
+- **A reel script written one beat per line.** Every line reads as a short,
+  even sentence. Join the lines into the sentences as spoken before
+  `detect.py`.

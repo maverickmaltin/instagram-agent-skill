@@ -24,8 +24,8 @@ one-line install, a virality skill that writes full scripts, and a few fixes
 ([what's different](#whats-different-in-this-copy)).
 
 ## Install in 30 seconds
-
-1. Open the **Claude desktop app** and choose **Code**.
+1. Open the **Claude desktop app** and click **Code**. Under the message box,
+   keep **Local** picked and choose a folder.
 2. Paste this link and say **install this skill**:
 
 ```
@@ -33,38 +33,39 @@ https://github.com/maverickmaltin/instagram-agent-skill
 install this skill
 ```
 
-3. Try it: type `/ig-reel` and one idea for a video.
+3. Start a new Code chat and try it: *write me a reel about* and one idea.
 
 You need a paid Claude plan (Pro or higher), because the Code tab isn't on the
 Free plan. It has to be **Code**: pasting the link into a normal chat doesn't
 install anything.
 
-### For Claude: what "install this skill" means here
+### What "install this skill" does
 
-Install all 13 skills as the user's personal skills, so they work in every
-Code session. First note whether `~/.claude/skills` already exists. Then run
-this (Mac, Linux, or Windows where Claude Code's shell is Git Bash):
+It puts the 13 skill folders in `~/.claude/skills/`, where Claude Code finds
+personal skills in every session. On a Mac, Linux, or Windows with Git Bash,
+that's one command:
 
 ```bash
 mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/maverickmaltin/instagram-agent-skill/archive/refs/heads/main.tar.gz | tar -xz && cp -R instagram-agent-skill-main/skills/ig-* . && rm -rf instagram-agent-skill-main && ls -d ig-*
 ```
 
-(`git clone https://github.com/maverickmaltin/instagram-agent-skill` and
-copying its `skills/ig-*` folders into `~/.claude/skills/` gives the same
-result.) The list must show 13 folders, `ig-audit` to `ig-viral`, each with a
-`SKILL.md`. Don't copy `templates/voice.md` over as the user's voice file: the
-skills build that from their own reels the first time.
+It downloads this repo, copies the 13 `skills/ig-*` folders across, deletes the
+download and lists what's installed: `ig-audit` to `ig-viral`. Cloning the repo
+and copying the same folders does the same thing. `templates/voice.md` stays
+where it is: the skills write your own voice file from your reels the first
+time.
 
-Then tell the user, in their words, not a wall of text:
+After installing:
 
-- *Installed. 13 Instagram skills are ready. Try `/ig-reel` with an idea, or
-  say "plan my week on Instagram".*
-- For the virality skill, they need Claude in Chrome connected (next section).
-- If `~/.claude/skills` didn't exist before this install, add: *Type
-  /reload-skills first (or open a new Code chat) so I can see them.*
-- Check `python3 --version`. If Python 3 is missing, say the hook scorer and
-  the humanizer need it, and on a Mac a box from Apple offers to install it for
-  free.
+- **New skills show up in a new Code chat.** If typing `/ig-` shows nothing,
+  start one, or type `/reload-skills`.
+- **Python 3 runs the tools** (the hook scorer, the beat sheet, the humanizer's
+  scores). Check with `python3 --version`. On a Mac, if it's missing, a box
+  from Apple offers to install it for free.
+- **The virality skill needs Claude in Chrome** (next section).
+
+To remove it all: `rm -rf ~/.claude/skills/ig-* ~/.claude/instagram` (the
+second folder holds your voice file, swipe file and log).
 
 ### Other ways to install
 
@@ -80,23 +81,27 @@ Then tell the user, in their words, not a wall of text:
 
 ## Connect Chrome for the virality skill
 
-The virality skill reads reels the way you do: in your own browser, where
-you're already logged in to Instagram. It needs the free
-[Claude in Chrome](https://support.claude.com/en/articles/12012173) extension.
+The virality skill reads reels the way you do: in your own Chrome, where you're
+already logged in to Instagram. It uses the free
+[Claude in Chrome](https://support.claude.com/en/articles/12012173) extension,
+which comes with paid Claude plans.
 
-1. Install **Claude** from the Chrome Web Store and sign in with your Claude
-   account.
-2. In the Claude desktop app, connect it: **Customize > Connectors** (the
-   sidebar now says **Plugins** on some accounts), then turn on
-   **Claude in Chrome**.
-3. Make sure you're logged in to Instagram in Chrome.
+1. In Chrome, add **Claude in Chrome** from the Chrome Web Store and sign in
+   with the same Claude account.
+2. In the Claude app, open **Plugins > Connectors** (**Customize > Connectors**
+   on some accounts) and switch on **Claude in Chrome**.
+3. Log in to Instagram in that Chrome yourself.
 
-Then say: *find the reels blowing up in my niche right now, figure out exactly
-why they went viral and turn them into brand new scripts in my voice.*
+Then start a new Code chat and say: *find the reels blowing up in my niche right
+now, figure out exactly why they went viral and turn them into brand new
+scripts in my voice.*
 
-In Claude Code in a terminal, start it with `claude --chrome` instead. The
-skill only reads: it never likes, follows, comments, DMs or posts, and it never
-asks for your password.
+If Claude opens its own built-in browser instead, Instagram won't be logged in:
+say "use my Chrome", or set **Preferred browser** to Chrome in the app's
+Settings. In Claude Code in a terminal, start it with `claude --chrome`.
+
+The skill only reads: it never likes, follows, comments, DMs or posts, and it
+never asks for your password.
 
 ## Try these first
 
@@ -409,6 +414,9 @@ Everything above is Jake's work. Changes in this copy, Dec 2026:
 - **Fixes:** the Python tools are found from any folder (`${CLAUDE_SKILL_DIR}`),
   dollar amounts in the skills no longer get garbled by Claude Code's argument
   substitution, and `swipe.py --out swipe.md` no longer crashes.
+- **The humanizer says when its score misleads:** very short text like a bio,
+  words a draft names on purpose, and reel scripts written one beat per line
+  (it now scores a script as spoken sentences).
 
 ## Credit
 

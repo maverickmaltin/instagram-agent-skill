@@ -22,9 +22,8 @@ python3 "${CLAUDE_SKILL_DIR}/hookscore.py" --hook "one line"      # score a sing
 python3 "${CLAUDE_SKILL_DIR}/beats.py" script.txt --target 30     # timed beat sheet before you shoot
 ```
 
-The scripts sit next to this file. If `${CLAUDE_SKILL_DIR}` is not filled in,
-use the folder this SKILL.md was loaded from (normally
-`~/.claude/skills/ig-reel/`). Input and output files stay in the user's
+The scripts sit in this skill's folder, normally
+`~/.claude/skills/ig-reel/`. Input and output files stay in the user's
 working folder.
 
 ## Before you write
@@ -81,7 +80,9 @@ a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
 concrete in them, no loop. Re-run until it is clean.
 
 **5. Humanize it.** Run the script through `/ig-human` before showing it. A
-written-sounding line is obvious the moment someone says it out loud.
+written-sounding line is obvious the moment someone says it out loud. Score it
+as it will be spoken: join the beat lines into sentences first, because one
+beat per line reads to `detect.py` as a run of short, even sentences.
 
 **6. Print the block.** The script in a fenced block, the on-screen text as a
 separate list with timings, and then:
