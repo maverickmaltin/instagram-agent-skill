@@ -1,10 +1,10 @@
 ---
 name: ig-plan
 description: >-
-  Build the week on Instagram - what to post, which format, when, and who to
-  engage with. Use when the user says "plan my week", "what should I post",
-  "content calendar", "I have nothing to post about", or wants a posting
-  schedule and an engagement list.
+  Plan the user's whole week on Instagram - what to post, which format, when
+  to post it, who each post is for, and who to engage with. Use when the user
+  says "plan my week", "what should I post", "content calendar", "I have
+  nothing to post about", or wants a posting schedule and an engagement list.
 ---
 
 # ig-plan
@@ -21,7 +21,8 @@ The log stops the plan repeating a theme from the last fortnight.
 
 If they do not exist, ask for four things and write them down:
 
-1. What the user sells, and to whom.
+1. What the user sells, and to whom. Get the "to whom" specific enough to
+   picture one person: "freelance designers who undercharge", not "creatives".
 2. The three or four themes they want to be known for.
 3. What actually happened this week: a client call, a number, a mistake, a
    thing they built, an argument they had. This is where posts come from.
@@ -45,8 +46,15 @@ Mix across the week, never two of the same type back to back:
 | **Offer** | 1 per fortnight | what you sell, said plainly, no apology. Carousel or stories. |
 
 For each slot give: the theme, the specific angle from what actually happened
-this week, the format, and the hook formula number from `ig-reel/hooks.json`.
-Not a topic, an angle. "AI" is not a plan. "The proposal we lost because the
+this week, **who it is for** (which slice of the audience, and what they are
+stuck on), the format, and the hook formula number from `ig-reel/hooks.json`.
+Not a topic, an angle.
+
+**Who it is for** is the line most plans skip and it is the one that decides
+whether the post lands. A Reel made for everybody is made for nobody. Name the
+person: "new freelancers scared to raise prices", not "my followers". Vary it
+across the week so the plan reaches buyers, peers and new people, not just the
+ones who already agree. "AI" is not a plan. "The proposal we lost because the
 draft had an em dash in it" is a Reel.
 
 ## When to post
@@ -77,15 +85,19 @@ Hand the list to `/ig-comment`.
 ## Output
 
 ```
-WEEK OF SEP 15
+WEEK OF SEP 15  ·  audience: freelancers who undercharge and hate sales calls
 
 MON  engage only  (20 min, list below)
 TUE  7:30pm  REEL      PROOF    #5  Time Collapse   - 5hr proposal to 20 min
+             for: freelancers who lose evenings to proposals
 WED  stories only + engage
 THU  7:00pm  CAROUSEL  TEACH    Job B caption       - the 4-slide clause breakdown
+             for: existing followers who just landed a bigger client
 FRI  7:30pm  REEL      OPINION  #2  Negative Command - stop doing discovery calls
+             for: new people who think more calls means more sales
 SAT  -
 SUN  6:00pm  REEL      STORY    #21 Mid-Sentence    - the refund email
+             for: anyone who has had a client go quiet on an invoice
 
 STORIES  every day, 3 to 5 frames, question box on Thursday.
 

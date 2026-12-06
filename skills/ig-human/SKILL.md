@@ -1,24 +1,30 @@
 ---
 name: ig-human
 description: >-
-  Strip the machine fingerprint out of any draft - em dashes, AI slop words,
-  invisible watermark characters - and score it against a five-check detection
-  panel before it goes out. Use whenever text needs to sound human, when the
+  The humanizer. Strips the AI fingerprint out of any draft - em dashes, words
+  that sound like AI, and the invisible characters AI text carries (the
+  "watermark" people talk about) - then scores it on five AI-detection checks
+  before it goes out. Use whenever text needs to sound human, when the
   user says humanize, "does this sound like AI", "remove the em dashes",
   "de-slop this", "this sounds like ChatGPT", or before any caption, script,
   comment, reply or DM is shown to the user.
 ---
 
-# ig-human
+# ig-human: the humanizer
 
 Two tools live in this folder and they both actually run. Use them. Do not
 eyeball this.
 
 ```bash
-python3 humanize.py draft.txt --report        # clean it, show what changed
-python3 detect.py draft.txt                    # score it, five checks
-python3 detect.py before.txt after.txt         # prove the delta
+python3 "${CLAUDE_SKILL_DIR}/humanize.py" draft.txt --report        # clean it, show what changed
+python3 "${CLAUDE_SKILL_DIR}/detect.py" draft.txt                    # score it, five checks
+python3 "${CLAUDE_SKILL_DIR}/detect.py" before.txt after.txt         # prove the delta
 ```
+
+The scripts sit next to this file. If `${CLAUDE_SKILL_DIR}` is not filled in,
+use the folder this SKILL.md was loaded from (normally
+`~/.claude/skills/ig-human/`). Input and output files stay in the user's
+working folder.
 
 Both read `slop.json`: 154 stock words and phrases with plain-English
 replacements, 18 invisible character classes, 11 typographic substitutions and

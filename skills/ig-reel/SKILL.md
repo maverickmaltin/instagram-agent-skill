@@ -17,10 +17,15 @@ Two tools live in this folder and they both actually run. Use them. Do not
 eyeball the hook and do not guess at the length.
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
-python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
+python3 "${CLAUDE_SKILL_DIR}/hookscore.py" hooks.txt              # rank your hook options
+python3 "${CLAUDE_SKILL_DIR}/hookscore.py" --hook "one line"      # score a single one
+python3 "${CLAUDE_SKILL_DIR}/beats.py" script.txt --target 30     # timed beat sheet before you shoot
 ```
+
+The scripts sit next to this file. If `${CLAUDE_SKILL_DIR}` is not filled in,
+use the folder this SKILL.md was loaded from (normally
+`~/.claude/skills/ig-reel/`). Input and output files stay in the user's
+working folder.
 
 ## Before you write
 
@@ -114,7 +119,7 @@ Write it separately, every time. It is read before it is heard.
 ## Rules that make the difference
 
 - **One idea per Reel.** If the script has two, you have two Reels. Say so.
-- **Numbers over adjectives.** "$4,200" beats "a lot". If the user has not
+- **Numbers over adjectives.** "4,200 dollars" beats "a lot". If the user has not
   given a number, ask for one rather than writing around the hole.
 - **Cut the intro.** No greeting, no "in this video", no name, no logo sting.
   The video starts at the sentence you would normally reach at second six.
