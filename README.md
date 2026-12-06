@@ -417,6 +417,11 @@ Everything above is Jake's work. Changes in this copy, Dec 2026:
 - **The humanizer says when its score misleads:** very short text like a bio,
   words a draft names on purpose, and reel scripts written one beat per line
   (it now scores a script as spoken sentences).
+- **Humanizer fixes from a real run:** curly apostrophes no longer hide AI
+  phrases or contractions from the score, "delve into" counts once instead of
+  twice, spelled-out numbers ("five times") count as specifics like digits do,
+  and deleting a phrase no longer leaves stray punctuation behind ("But,
+  that's").
 
 ## Credit
 

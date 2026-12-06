@@ -133,8 +133,12 @@ def pass_lexical(text, lex):
                      key=lambda e: len(e["find"]), reverse=True)
     for entry in entries:
         find = entry["find"]
-        pattern = re.compile(r"\b" + re.escape(find).replace(r"\ ", r"\s+") + r"\b",
-                             re.IGNORECASE)
+        core = r"\b" + re.escape(find).replace(r"\ ", r"\s+") + r"\b"
+        if not entry["replace"]:
+            # A deleted opener takes its own comma or colon with it, or it
+            # leaves "But, that's" and "hooks.: right now" behind.
+            core += r"[ \t]*[,:]?"
+        pattern = re.compile(core, re.IGNORECASE)
         found = pattern.findall(text)
         if not found:
             continue
@@ -199,7 +203,7 @@ def restore_capitals(original, text):
     starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([A-Za-z])", original)
     if not starts or sum(1 for c in starts if c.isupper()) * 2 < len(starts):
         return text
-    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-z])",
+    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-z])(?![A-Z])",
                   lambda m: m.group(0)[:-1] + m.group(1).upper(), text)
 
 
@@ -228,8 +232,9 @@ def render_report(report, out=sys.stderr):
         + sum(h["count"] for h in report["lexical"])
 
     head("HUMANIZE REPORT")
-    print(f"{total} machine artefacts removed, "
-          f"{len(report['structures'])} structural tells flagged for rewrite", file=out)
+    tells = len(report["structures"])
+    print(f"{total} machine artefact{'' if total == 1 else 's'} removed, "
+          f"{tells} structural tell{'' if tells == 1 else 's'} flagged for rewrite", file=out)
 
     if report["invisible"]:
         head("1. INVISIBLE CHARACTERS")
